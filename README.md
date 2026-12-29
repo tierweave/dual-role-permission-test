@@ -30,7 +30,9 @@ python3 check_dual_roles.py --json
 
 The first two commands intentionally exit 1. The guard exits 0. With no rule selected, the script reports every rule and exits 0. [cases.json](cases.json) contains the expected inputs and output. The Python check uses explicit effective roles. It never queries a server, infers other inherited roles or enforces a policy.
 
-**Try changing the policy.** Set the expected result for overlap to True in CASES. The original rule now matches all four cases, and the guard rejects one legitimate reviewer. The business owner decides which answer is correct.
+**Try changing the policy in a copy.** Set the expected result for overlap to True in CASES. The original rule now matches all four cases, and the guard rejects one legitimate reviewer. The business owner decides which answer is correct.
+
+The supplied JSON and schema suite describe the original policy. To update both in your copy, regenerate the JSON with `python3 check_dual_roles.py --json > cases.json` and change `FORBID overlap` to `REQUIRE overlap` in `roles.model`. The updated Reviewer schema passes all four cases. The Person schema still fails two. Use `--rule` when you need a failing exit code in continuous integration.
 
 ## Reproduce the two schema checks in TierWeave
 
@@ -41,7 +43,7 @@ tierweave check --json reviewer.lg roles.model
 tierweave check --json person.lg roles.model
 ```
 
-Both return exit 1 with complete results. The first fails only overlap. The second fails overlap, author and neither. Inspect the failed overlap test’s subject_lineage. The label Both inherits the Reviews relation through Reviewer in the original rule. This example explicitly names Both as a subtype of Author and Reviewer. It does not enumerate every possible label combination.
+With the original policy, both return exit 1 with complete results. The first fails only overlap. The second fails overlap, author and neither. Inspect the failed overlap test’s subject_lineage. The label Both inherits the Reviews relation through Reviewer in the original rule. This example explicitly names Both as a subtype of Author and Reviewer. It does not enumerate every possible label combination.
 
 These tests inspect graph schema coverage. FORBID is an expectation in a test. It does not stop a write. The guard is application logic. TierWeave 0.8.1 gives each accepted server client full access. Use invented data only. Production readiness is unverified.
 
