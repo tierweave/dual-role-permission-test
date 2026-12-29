@@ -1,0 +1,5 @@
+MODELTEST 1
+REQUIRE reviewer Reviewer -[Reviews]-> Message
+FORBID author Author -[Reviews]-> Message
+FORBID overlap Both -[Reviews]-> Message
+FORBID neither Person -[Reviews]-> Message

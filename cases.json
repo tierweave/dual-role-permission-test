@@ -1,0 +1,67 @@
+{
+  "cases": [
+    {
+      "case": "neither",
+      "roles": [
+        "Person"
+      ],
+      "expected": false,
+      "actual": {
+        "reviewer": false,
+        "person": true,
+        "guard": false
+      }
+    },
+    {
+      "case": "reviewer",
+      "roles": [
+        "Person",
+        "Reviewer"
+      ],
+      "expected": true,
+      "actual": {
+        "reviewer": true,
+        "person": true,
+        "guard": true
+      }
+    },
+    {
+      "case": "author",
+      "roles": [
+        "Person",
+        "Author"
+      ],
+      "expected": false,
+      "actual": {
+        "reviewer": false,
+        "person": true,
+        "guard": false
+      }
+    },
+    {
+      "case": "overlap",
+      "roles": [
+        "Person",
+        "Author",
+        "Reviewer"
+      ],
+      "expected": false,
+      "actual": {
+        "reviewer": true,
+        "person": true,
+        "guard": false
+      }
+    }
+  ],
+  "failures": {
+    "reviewer": [
+      "overlap"
+    ],
+    "person": [
+      "neither",
+      "author",
+      "overlap"
+    ],
+    "guard": []
+  }
+}

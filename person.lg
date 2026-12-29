@@ -1,0 +1,6 @@
+label Person
+label Author : Person
+label Reviewer : Person
+label Both : Author, Reviewer
+label Message
+rel Person -[Reviews]-> Message
